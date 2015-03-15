@@ -1,0 +1,6 @@
+#summary plot.miniticks
+#labels Docs-UserReference
+
+This is a stub.
+
+plot.miniticks(low, high, original_ticks)

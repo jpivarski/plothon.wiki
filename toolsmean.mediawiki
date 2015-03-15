@@ -1,0 +1,7 @@
+#summary tools.mean, tools.wmean
+#labels Docs-UserReference
+
+This is a stub.
+
+tools.mean(xlist)
+tools.wmean(xlist)

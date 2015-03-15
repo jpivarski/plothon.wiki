@@ -1,0 +1,6 @@
+#summary tools.gauss
+#labels Docs-UserReference
+
+This is a stub.
+
+tools.gauss(x, area, mean, width)

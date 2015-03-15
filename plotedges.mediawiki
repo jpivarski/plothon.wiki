@@ -1,0 +1,19 @@
+#summary plot.edges
+#labels Docs-UserReference
+
+= Function plot.edges =
+
+Creates uniform edges for [plotSteps plot.Steps].  See [plotSteps plot.Steps] for examples.
+
+== Arguments ==
+
+|| low || _required_ || the left edge of the first bin ||
+|| high || _required_ || the right edge of the last bin ||
+|| numbins || _required_ || the number of bins ||
+
+This function outputs a list of numbins+1 numbers, uniformly-spaced from low to high, inclusive.
+
+== See also ==
+
+  * [plotSteps plot.Steps]: draws histogram steps, the primary application
+  * Back to [CompleteDocumentation]

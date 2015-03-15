@@ -1,0 +1,6 @@
+#summary plot.number_format
+#labels Docs-UserReference
+
+This is a stub.
+
+plot.number_format(x)

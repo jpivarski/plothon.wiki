@@ -1,0 +1,24 @@
+#summary plot.make_symbol
+#labels Docs-UserReference
+
+= Function plot.make_symbol =
+
+Creates a new [svgSVG svg.SVG] symbol object from a template.
+
+== Arguments ==
+
+|| template || default="dot" || name of template ||
+|| name || default=None || the id of the new symbol; if None, a unique name is assigned ||
+|| attributes || _keyword list_ || SVG attributes applied to the new symbol's drawing commands (not the symbol itself) ||
+
+The templates are in a dictionary called plot.symbolTemplates, which maps names to [svgSVG svg.SVG] symbols.  The plot.symbolTemplates dictionary currently contains
+|| dot || a circle ||
+|| box || a square ||
+|| uptri || an equilateral triangle pointing up ||
+|| downtri || an equilateral triangle pointing down ||
+All of the templates have fill="black", stroke="none".  For outlines instead of filled shapes, set fill="none", stroke=<color>.
+
+== See also ==
+
+  * see [plotSymbolScatter plot.SymbolScatter]: draws the symbol at a list of points
+  * Back to [CompleteDocumentation]

@@ -1,0 +1,7 @@
+#summary svg.template
+#labels Docs-UserReference
+
+This is a stub.
+
+svg.template(fileName, svg, replaceme "REPLACEME")
+see svgcanvas

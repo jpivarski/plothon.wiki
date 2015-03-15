@@ -1,0 +1,34 @@
+#summary plot.Scatter
+#labels Docs-UserReference
+
+= plot.Scatter =
+
+Scatter draws a list of points as colored dots.  For more general symbols, see [plotSymbolScatter plot.SymbolScatter].  For vertical or horizontal error bars, see [plotErrorBars plot.ErrorBars].
+
+See below for examples (not yet, but soon!)
+
+== Arguments (for constructor) ==
+
+|| points || _required_ || a list of points to plot ||
+|| radius || default=1. || radius of the dots in user SVG coordinates ||
+|| attributes || _keyword list_ || SVG attributes ||
+
+The points argument must be a list of (x,y) pairs.  Additional values beyond x and y will be ignored.
+
+The constructor arguments become member data and may be changed at any time. The points can be edited with the language features described in the [plotPlottablePoints plot.PlottablePoints] superclass.
+
+== Methods ==
+
+=== plot.Scatter.SVG ===
+
+Draws the Scatter in a given [plotDataTrans plot.DataTrans] transformation. Output is an [svgSVG svg.SVG] object. See [plotPlottable plot.Plottable] for the argument list.
+
+== Examples ==
+
+_Coming soon!_
+
+== See also ==
+
+  * [plotPlottablePoints plot.PlottablePoints]: Scatter's direct superclass
+  * [plotPlottable plot.Plottable]: Scatter's ultimate superclass
+  * Back to [CompleteDocumentation]

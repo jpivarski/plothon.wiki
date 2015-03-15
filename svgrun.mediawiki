@@ -1,0 +1,6 @@
+#summary svg.run
+#labels Docs-UserReference
+
+This is a stub.
+
+svg.run(program, .args)

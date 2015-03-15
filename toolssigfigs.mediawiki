@@ -1,0 +1,7 @@
+#summary tools.sigfigs and tools.sigfigsstr
+#labels Docs-UserReference
+
+This is a stub.
+
+tools.sigfigs(num, n)
+tools.sigfigsstr(num, n)

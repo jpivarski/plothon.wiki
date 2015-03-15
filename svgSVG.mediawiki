@@ -1,0 +1,34 @@
+#summary svg.SVG
+#labels Docs-UserReference
+
+= Class svg.SVG =
+
+== Arguments (for constructor) ==
+
+svg.SVG
+svg.SVG.__init__(self, .args, ..kwds)
+
+== Language features ==
+
+svg.SVG.__getitem__(self, i)
+svg.SVG.__setitem__(self, i, value)
+svg.SVG.__delitem__(self, i)
+svg.SVG.__contains__(self, value)
+svg.SVG.__eq__(self, other)
+svg.SVG.__ne__(self, other)
+svg.SVG.append(self, x)
+svg.SVG.prepend(self, x)
+
+=== More language features ===
+
+  * [svgSVGprint Printing SVG]: simple on-screen representation and printing XML
+  * [svgSVGiteration Iterating over SVG]: depth-first and breadth-first searches and modifying elements by tree index
+
+== Methods ==
+
+=== Method svg.SVG.save ===
+
+svg.SVG.save(self, fileName None, overwrite False, encoding "utf-8")
+
+== Examples ==
+

@@ -1,0 +1,47 @@
+#summary plot.ParametricLine
+#labels Docs-UserReference
+
+= Class plot.!ParametricLine =
+
+Given two points, !ParametricLine draws a line connecting them using the [plotParametric plot.Parametric] tools.  The advantage of
+{{{
+>>> from plothon.plot import *
+>>> ParametricLine(0, 0, 1, 1)
+<plothon.plot.ParametricLine (0 0) to (1 1)>
+}}}
+over
+{{{
+>>> Curve([(0,0), (1,1)], mode="lines")
+<plothon.plot.Curve (2 nodes) mode=lines {'stroke-width': '0.5pt'}>
+}}}
+is that !ParametricLine will curve in a non-linear [plotDataTrans plot.DataTrans] coordinate transformation.  Coordinate axes in [plotPlot plot.Plot] are drawn using two !ParametricLines.
+
+!ParametricLine is a special case and a subclass of [plotParametric plot.Parametric].  The only differences are in the constructor arguments.  For all other information, see [plotParametric plot.Parametric].
+
+See below for examples (not yet, but soon!)
+
+== Arguments (for constructor) ==
+
+|| x1 || _required_ || first x position in data coordinates ||
+|| y1 || _required_ || first y position in data coordinates ||
+|| x2 || _required_ || second x position in data coordinates ||
+|| y2 || _required_ || second y position in data coordinates ||
+|| random_sampling || || see [plotParametric plot.Parametric] ||
+|| recursion_limit || || see [plotParametric plot.Parametric] ||
+|| linearity_limit || || see [plotParametric plot.Parametric] ||
+|| discontinuity_limit || || see [plotParametric plot.Parametric] ||
+|| attributes || || see [plotParametric plot.Parametric] ||
+
+All constructor arguments become data members, including x1, y1, x2, and y2.  If you change these endpoints after the !ParametricLine has been created, the update will be correctly propagated to the sampling/drawing functions.
+
+The parametric function is defined such that t=0 corresponds to (x1,y1) and t=1 corresponds to (x2,y2).
+
+== Examples ==
+
+_Coming soon!_
+
+== See also ==
+
+  * [plotParametric plot.Parametric]: !ParametricLine's immediate superclass, where you can find most of its documentation
+  * [plotPlottable plot.Plottable]: !ParametricLine's ultimate superclass
+  * Back to [CompleteDocumentation]

@@ -1,0 +1,6 @@
+#summary plot.tick_format
+#labels Docs-UserReference
+
+This is a stub.
+
+plot.tick_format(ticks, format number_format)

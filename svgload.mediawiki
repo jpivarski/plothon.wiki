@@ -1,0 +1,8 @@
+#summary svg.load and svg.load_stream
+#labels Docs-UserReference
+
+This is a stub.
+
+svg.load(fileName None)
+svg.load_stream(stream)
+see svgSVG

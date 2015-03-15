@@ -1,0 +1,19 @@
+#summary plot.DataTransComposition
+#labels Docs-UserReference
+
+This is a stub.
+
+plot.DataTransComposition
+plot.DataTransComposition.__repr__(self)
+plot.DataTransComposition.__init__(self, .args, ..kwds)
+plot.DataTransComposition.__call__(self, x, y)
+plot.DataTransComposition.__imul__(self, other)
+plot.DataTransComposition.__mul__(self, other)
+plot.DataTransComposition.__iter__(self)
+plot.DataTransComposition.__len__(self)
+plot.DataTransComposition.__getitem__(self, x)
+plot.DataTransComposition.__setitem__(self, x, value)
+plot.DataTransComposition.__delitem__(self, x)
+plot.DataTransComposition.append(self, value)
+plot.DataTransComposition.prepend(self, value)
+see plotDataTrans

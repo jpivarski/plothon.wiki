@@ -1,0 +1,6 @@
+#summary plot.tick_unlabel
+#labels Docs-UserReference
+
+This is a stub.
+
+plot.tick_unlabel(ticks)

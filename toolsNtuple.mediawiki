@@ -1,0 +1,9 @@
+#summary tools.Ntuple
+#labels Docs-UserReference
+
+This is a stub.
+
+tools.Ntuple
+tools.Ntuple.__init__(self, iterator, labels ["x"], .args, ..kwds)
+tools.Ntuple.__call__(self, function, globals None, slice None)
+tools.Ntuple.__add__(self, other)

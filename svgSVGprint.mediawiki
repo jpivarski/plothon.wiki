@@ -1,0 +1,9 @@
+#summary svg.SVG printing
+#labels Docs-UserReference
+
+This is a stub.
+
+svg.SVG.__repr__(self)
+svg.SVG.__str__(self)
+svg.SVG.svg(self, depth_limit None, indent 0)
+svg.SVG.full_svg(self)

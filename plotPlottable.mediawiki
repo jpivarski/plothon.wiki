@@ -1,0 +1,97 @@
+#summary plot.Plottable
+#labels Docs-UserReference
+
+= Class plot.Plottable =
+
+Abstract class for plot contents, such as histograms, error bars, and mathematical functions.  Subclasses of Plottable can be drawn in [plotPlot plot.Plot] and [plotFrame plot.Frame], but direct instances of the Plottable class don't draw anything.  It's an organizational device.
+
+== Subclasses ==
+
+=== Abstract subclasses ===
+
+  * [plotPlottablePoints plot.PlottablePoints]: a list of tuples, usually with two components (x and y), though possibly more (error bars, Bezier control points, etc.).  Includes language features for easily extending and slicing the list
+
+=== Concrete subclasses ===
+
+  * [plotCurve plot.Curve]: a smooth or piecewise linear curve defined by a set of x, y points
+  * [plotErrorBars plot.ErrorBars]: circular points with vertical or horizontal error bars (may be asymmetric)
+  * [plotFunction plot.Function]: a curve defined by a mathematical function y(x)
+  * [plotParametric plot.Parametric]: a curve defined by two mathematical functions x(t), y(t)
+  * [plotParametricLine plot.ParametricLine]: a curve defined two endpoints; in linear transformations, this is a line
+  * [plotPlottablePath plot.PlottablePath]: an SVG path that can be transformed as data
+  * [plotScatter plot.Scatter]: simple circular points at specified points
+  * [plotSteps plot.Steps]: "steps" or a "skyline" plot of histogram values
+  * [plotSymbolScatter plot.SymbolScatter]: places arbitrary SVG symbols at the specified points
+
+== Language features ==
+
+All Plottable subclasses can be overlaid by adding them.  The '+' operator has been overloaded to create a list of Plottables (actually a class called [plotPlottables plothon.plot.Plottables]).
+{{{
+>>> from plothon.plot import *
+>>> Plottable() + Plottable() + Plottable()
+<plothon.plot.Plottables (3 Plottable objects)>
+}}}
+
+== Methods ==
+
+All Plottable subclasses have the following methods.
+
+=== Method plot.Plottable.SVG ===
+
+Draws the Plottable in a given transformation, returning an [svgSVG svg.SVG] tree.  Usually called by [plotPlot plot.Plot] or [plotFrame plot.Frame].
+
+This function serves a secondary purpose: it determines the minimum and maximum positions of all drawn vertices, which are used by [plotPlot plot.Plot] and [plotFrame plot.Frame] to determine coordinate ranges, if needed.  When Plottable.SVG is called, it sets or resets the following member data.
+
+|| inner_xmin || minimum x vertex position in data coordinates ||
+|| inner_ymin || minimum y vertex position in data coordinates ||
+|| inner_xmax || maximum x vertex position in data coordinates ||
+|| inner_ymax || maximum y vertex position in data coordinates ||
+|| outer_xmin || minimum x vertex position in user SVG coordinates ||
+|| outer_ymin || minimum y vertex position in user SVG coordinates ||
+|| outer_xmax || maximum x vertex position in user SVG coordinates ||
+|| outer_ymax || maximum y vertex position in user SVG coordinates ||
+
+==== Arguments ====
+
+|| datatrans || default=None || if a [plotDataTrans plot.DataTrans], apply the transformation to the Plottable before drawing it ||
+|| range_filter || default=None || may be None or a function from x, y data coordinates to True/False.  If a function, only positions which return True will be included in inner_xmin, ... outer_ymax ||
+
+The transformation is used for drawing, and it also influences the outer vertex limits.  The range_filter only affects inner and outer vertex limits.
+
+=== Method plot.Plottable.inner_ranges ===
+
+All Plottable subclasses must implement the inner_ranges method, but it will not often be called by the user.  This function determines the minimum and maximum vertex positions in data coordinates, and does not draw SVG.  It sets the following data members.
+
+|| inner_xmin || minimum x vertex position in data coordinates ||
+|| inner_ymin || minimum y vertex position in data coordinates ||
+|| inner_xmax || maximum x vertex position in data coordinates ||
+|| inner_ymax || maximum y vertex position in data coordinates ||
+
+This function is used internally by [plotPlot plot.Plot] and [plotFrame plot.Frame] as a quick alternative to plot.Plottable.SVG.  When xmin, ymin, xmax, and ymax are not specified, the plotter needs to find the inner ranges before constructing a transformation, which is then used in plot.Plottable.SVG.  If SVG-drawing is inexpensive, plot.Plottable.inner_ranges can be a simple call to plot.Plottable.SVG.
+
+== Static member data ===
+
+=== defaults ===
+
+Every Plottable subclass has a dictionary of SVG attributes called defaults, which you can modify.  New instances will start with these attributes, unless a given attribute has been overridden with a keyword in the constructor arguments.
+{{{
+>>> from plothon.plot import *
+>>> Curve.defaults
+{'stroke-width': '0.5pt'}
+>>> Curve([])
+<plothon.plot.Curve (0 nodes) mode=lines {'stroke-width': '0.5pt'}>
+>>> Curve.defaults["stroke"] = "blue"
+>>> Curve([])
+<plothon.plot.Curve (0 nodes) mode=lines {'stroke': 'blue', 'stroke-width': '0.5pt'}>
+>>> Curve([], stroke="red")
+<plothon.plot.Curve (0 nodes) mode=lines {'stroke': 'red', 'stroke-width': '0.5pt'}>
+}}}
+
+== Examples ==
+
+_Coming soon!_
+
+== See also ==
+
+  * [plotPlottables plot.Plottables]: a list of Plottable objects with extra language features
+  * Back to [CompleteDocumentation]

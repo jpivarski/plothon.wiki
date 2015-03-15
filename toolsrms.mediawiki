@@ -1,0 +1,8 @@
+#summary tools.rms, tools.stdev, and tools.stdev_unbiased
+#labels Docs-UserReference
+
+This is a stub.
+
+tools.rms(xlist)
+tools.stdev(xlist)
+tools.stdev_unbiased(xlist)

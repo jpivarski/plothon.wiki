@@ -1,4 +1,5 @@
 #summary Table of contents for the full documentation
+#labels Docs-UserTutorial
 
 == Step-by-step tutorials ==
 

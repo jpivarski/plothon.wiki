@@ -1,0 +1,9 @@
+#summary plot.DataTrans.Linear
+#labels Docs-UserReference
+
+This is a stub.
+
+plot.DataTransLinear
+plot.DataTransLinear.__repr__(self)
+plot.DataTransLinear.__init__(self, a, b, c, d, x0 0., y0 0., name None, minusInfinityX None, plusInfinityX None, minusInfinityY None, plusInfinityY None)
+see plotDataTrans

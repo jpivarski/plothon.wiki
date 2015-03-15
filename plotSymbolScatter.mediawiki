@@ -1,0 +1,45 @@
+#summary plot.SymbolScatter
+#labels Docs-UserReference
+
+= Class plot.!SymbolScatter =
+
+Draws an arbitrary SVG symbol at each of a list of points.  !SymbolScatter is capable of drawing dots (in fact, it's the default), but [plotScatter plot.Scatter] combines all dots in a single path, while !SymbolScatter invokes SVG's "use" element for each point, so [plotScatter plot.Scatter] is often more efficient.
+
+For error bars, see [plotErrorBars plot.ErrorBars].  To draw SVG symbols with error bars, compose a [plotErrorBars plot.ErrorBars] without dots under a !SymbolScatter.
+
+See below for examples (not yet, but soon!)
+
+== Arguments (for constructor) ==
+
+|| points || _required_ || a list of points to plot ||
+|| symbol || default=None || SVG symbol to use; creates a simple dot symbol if None ||
+|| width || None || if not None, this width is passed to every symbol ||
+|| height || None || if not None, this height is passed to every symbol ||
+|| attributes || _keyword list_ || SVG attributes ||
+
+The points argument must be a list of (x,y) pairs. Additional values beyond x and y will be ignored.
+
+The symbol is an [svgSVG svg.SVG] object, with the following structure:
+{{{
+svg.SVG("symbol", <SVG drawing commands centered on zero>, viewBox="0 0 1 1", overflow="visible")
+}}}
+Be careful about assinging one SVG object to two or more !SymbolScatter drawings.  If you change the appearance of the symbol, it will change in all plots, which may not be what you want.  The [plotmake_symbol plot.make_symbol] function creates new symbol objects with unique identifiers based on templates.
+
+The constructor arguments become member data and may be changed at any time. The points can be edited with the language features described in the [plotPlottablePoints plot.PlottablePoints] superclass.
+
+== Methods ==
+
+=== plot.!SymbolScatter.SVG ===
+
+Draws the !SymbolScatter in a given [plotDataTrans plot.DataTrans] transformation. Output is an [svgSVG svg.SVG] object. See [plotPlottable plot.Plottable] for the argument list.
+
+== Example ==
+
+_Coming soon!_
+
+== See also ==
+
+  * [plotmake_symbol plot.make_symbol]: creates a new SVG symbol object
+  * [plotPlottablePoints plot.PlottablePoints]: !SymbolScatter's direct superclass
+  * [plotPlottable plot.Plottable]: !SymbolScatter's ultimate superclass
+  * Back to [CompleteDocumentation]

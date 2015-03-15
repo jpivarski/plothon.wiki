@@ -1,0 +1,6 @@
+#summary plot.ticks
+#labels Docs-UserReference
+
+This is a stub.
+
+plot.ticks(low, high, maxchars 20, format number_format)

@@ -1,0 +1,8 @@
+#summary root.RootNtuple
+#labels Docs-UserReference
+
+This is a stub.
+
+root.RootNtuple(tools.Ntuple)
+root.RootNtuple.__init__(self, fileName, path, .args, ..kwds)
+see toolsNtuple

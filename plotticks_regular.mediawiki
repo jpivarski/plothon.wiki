@@ -1,0 +1,6 @@
+#summary plot.ticks_regular
+#labels Docs-UserReference
+
+This is a stub.
+
+plot.ticks_regular(low, high, N, format number_format)

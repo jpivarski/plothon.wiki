@@ -1,0 +1,8 @@
+#summary tools.TextNtuple
+#labels Docs-UserReference
+
+This is a stub.
+
+tools.TextNtuple
+__init__(self, fileName, delimiter "[ \t\n\r,]+", labels None, .args, ..kwds):
+see toolsNtuple

@@ -1,0 +1,6 @@
+#summary plot.logminiticks
+#labels Docs-UserReference
+
+This is a stub.
+
+plot.logminiticks(low, high, base 10)

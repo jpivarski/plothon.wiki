@@ -1,0 +1,7 @@
+#summary svg.canvas
+#labels Docs-UserReference
+
+This is a stub.
+
+svg.canvas(.svgs, ..attributes)
+see svgtemplate

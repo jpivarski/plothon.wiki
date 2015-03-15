@@ -1,0 +1,7 @@
+#summary svg.SVG iteration
+#labels Docs-UserReference
+
+This is a stub.
+
+svg.SVG.depth_first(self, depth_limit None)
+svg.SVG.breadth_first(self, depth_limit None)

@@ -1,0 +1,7 @@
+#summary tools.covariance and tools.correlation
+#labels Docs-UserReference
+
+This is a stub.
+
+tools.covariance(xlist, ylist)
+tools.correlation(xlist, ylist)

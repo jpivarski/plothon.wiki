@@ -1,0 +1,11 @@
+#summary plot.DataTransWindow
+#labels Docs-UserReference
+
+This is a stub.
+
+plot.DataTransWindow(DataTrans)
+plot.DataTransWindow.__repr__(self)
+plot.DataTransWindow.__eq__(self, other)
+plot.DataTransWindow.__ne__(self, other)
+plot.DataTransWindow.__init__(self, x, y, width, height, xmin, ymin, xmax, ymax, xlogbase None, ylogbase None, minusInfinityX None, plusInfinityX None, minusInfinityY None, plusInfinityY None)
+see plotDataTrans
