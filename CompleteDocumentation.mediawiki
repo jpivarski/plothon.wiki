@@ -1,0 +1,128 @@
+#summary Table of contents for the full documentation
+
+== Step-by-step tutorials ==
+
+  * HowToInstall: _Instructions for downloading and installing_
+  * TutorialForPhysicists: _Introduction to Plothon for data analysis_
+  * TutorialForWikipedia: _How to use Plothon to make Wikipedia plots_
+
+== Future of Plothon ==
+
+  * [http://code.google.com/p/plothon/issues/list Bug tracking]: _Post bug reports here_
+  * WishList: _Features that we plan to add to Plothon and their priorities_
+
+== Warnings about the Python language ==
+
+  * [WarningIntegerDivision]: Division of any two integers returns an integer, even if it must be truncated
+  * [WarningReferences]: All Python objects, even simple types like numbers, are references
+
+== Reference ==
+
+  * [http://code.google.com/p/plothon/w/list?can=2&q=Docs-UserReference&colspec=Summary+Changed Alphabetized index]
+  * [http://code.google.com/p/plothon/w/list?can=2&q=Docs-Examples&colspec=Summary+Changed Example index]
+
+=== Classes that make plots ===
+
+  * [plotPlot plot.Plot]: coordinate axis, transformable by [plotDataTrans plot.DataTrans]
+  * [plotFrame plot.Frame]: enclosing frame for linear, log, and semilog plots [plotDataTransWindow plot.DataTransWindow]
+
+=== Classes that plot content ===
+
+==== Generic superclasses ====
+
+None of these plot content, but they organize the classes which do.
+
+  * [plotPlottable plot.Plottable]: everything that plots content must descend from this
+  * [plotPlottables plot.Plottables]: a list of [plotPlottable plot.Plottable]s with convenience operators
+  * [plotPlottablePoints plot.PlottablePoints]: a list of points to be plotted with convenience operators
+
+==== Lines and curves ====
+
+  * [plotPlottablePath plot.PlottablePath]: shape defined by an SVG path specification (a way to deform SVG art with [plotDataTrans plot.DataTrans])
+
+  * [plotCurve plot.Curve]: shape defined by a list of numbers (can be piecewise linear, smoothed, Bezier, or described by velocity)
+
+  * [plotParametric plot.Parametric]: shape defined by x(t), y(t) (string or function)
+    * [plotParametricSample plot.Parametric.Sample and plot.Parametric.Samples]: iterate over sampled points
+
+  * [plotFunction plot.Function]: shape defined by a function y(x) (special case of [plotParametric plot.Parametric])
+
+  * [plotParametricLine plot.ParametricLine]: line between two points, deformable by [plotDataTrans plot.DataTrans] (special case of [plotParametric plot.Parametric])
+
+  * [plotSteps plot.Steps]: draw a list of values as steps or a skyline (used for histograms)
+    * [plotedges plot.edges]: creates a uniform list of edges, helpful for building [plotSteps plot.Steps]
+
+==== Data points ====
+
+  * [plotScatter plot.Scatter]: draw dots at each point for a list of (x,y) pairs
+
+  * [plotSymbolScatter plot.SymbolScatter]: draw SVG symbols at each point
+    * [plotmake_symbol plot.make_symbol]: creates a new SVG symbol, helpful for building [plotSymbolScatter plot.SymbolScatter]
+
+  * [plotErrorBars plot.ErrorBars]: draw error bars at a list of points (can be asymmetric)
+
+=== Data Transformations ===
+
+  * [plotDataTrans plot.DataTrans]: a generic transformation of (x,y) to (x',y') (string or function)
+  * [plotDataTransComposition plot.DataTrans.Composition]: a composition of N transformations
+  * [plotDataTransComplex plot.DataTransComplex]: a generic transformation of a complex number z to z' (string or function)
+  * [plotDataTransLinear plot.DataTransLinear]: linear transformation defined by a 2-by-2 matrix
+  * [plotDataTransWindow plot.DataTransWindow]: linear or logarithmic special case with a convenient representation
+
+=== Functions that make axis ticks ===
+
+Tick marks are represented by dictionaries from positions in data coordinates to label strings, and miniticks (shorter ticks without labels) are lists of positions in data coordinates.  It is therefore easy to create ticks by hand, but it is often more convenient to call these functions.
+
+  * [plotticks_regular plot.ticks_regular]: specified number of ticks between specified endpoints
+  * [plotticks plot.ticks]: optimized ticks for a linear axis
+  * [plotminiticks plot.miniticks]: optimized miniticks (shorter, no labels) for a linear axis
+  * [plotlogticks plot.logticks]: optimized ticks for a logarithmic axis
+  * [plotlogminiticks plot.logminiticks]: optimized miniticks for a logarithmic axis
+
+==== Functions that modify existing ticks ====
+
+  * [plottick_format plot.tick_format]: replace string labels with a given value-to-string function
+  * [plottick_unlabel plot.tick_unlabel]: replace string labels with empty strings
+  * [plottick_drop plot.tick_drop]: drop a tick mark, allowing for round-off error in the position look-up
+
+==== Functions that turn tick positions into tick labels ====
+
+  * [plotnumber_format plot.number_format]: converts values to strings, including Unicode minus signs and scientific notation
+
+=== Navigating and modifying SVG ===
+
+  * [svgSVG svg.SVG]: class that represents an SVG element or tree
+    * [svgSVGprint svg.SVG printing]: printing an SVG tree for human reading or rendering
+    * [svgSVGiteration svg.SVG iteration]: iterating over an SVG tree
+    * [svgrun svg.run]: convenience function for executing an external editor
+  * [svgcanvas svg.canvas]: creates a top-level SVG element, useful for changing the aspect ratio
+  * [svgtemplate svg.template]: creates a top-level SVG element from a file
+  * [svgload svg.load]: loads an SVG file into an [svgSVG svg.SVG]
+
+=== Data analysis tools ===
+
+==== Simple statistics on lists/iterators ====
+
+  * [toolsmean tools.mean and tools.wmean]: mean and weighted mean
+  * [toolsrms tools.rms, tools.stdev, and tools.stdev_unbiased]: root-mean-square, standard deviation, and unbiased standard deviation
+  * [toolscovariance tools.covariance and tools.correlation]: covariance and correlation of two lists
+
+==== Pretty-printing numbers ====
+
+  * [toolssigfigs tools.sigfigs and tools.sigfigsstr]: print a number in _N_ significant figures
+  * [toolserrpair tools.errpair and tools.errpairstr]: print a number and its uncertainty in the same number of significant figures
+
+==== Ntuple-iterators ====
+
+  * [toolsNtuple tools.Ntuple]: treat any iterable as a statistical dataset of _N_ named variables
+  * [toolsTextNtuple tools.TextNtuple]: access a text file of numbers as a [toolsNtuple tools.Ntuple]
+  * [rootRootNtuple root.RootNtuple]: access a [http://root.cern.ch ROOT] `TTree` as a [toolsNtuple tools.Ntuple]
+
+==== ROOT-Plothon bridge ====
+
+  * [rootsteps root.steps]: draw a [http://root.cern.ch ROOT] `TH1` histogram with [plotSteps plot.Steps]
+  * [rooterrorbars root.errorbars]: draw a [http://root.cern.ch ROOT] `TH1` histogram or profile with [plotErrorBars plot.ErrorBars]
+
+==== Common mathematical functions ====
+
+  * [toolsgauss tools.gauss]: a Gaussian bell-curve
